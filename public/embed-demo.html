@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./press-icon.png" type="image/png">
+  <title>New Year Fortune Press · HTML demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e6eeea; color: #1b392f; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; padding: 24px 16px 40px; }
+    h1 { font-size: 1.6rem; margin: 0 0 6px; }
+    p { margin: 8px 0 14px; }
+    details { margin: 18px 0; }
+    summary { cursor: pointer; }
+    #narrow:checked ~ #demo-press { max-width: 360px; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fortune Press on a sample site</h1>
+    <p>Use the site controls and print a fortune to test the integration.</p>
+    <input id="narrow" type="checkbox">
+    <label for="narrow">Narrow container</label>
+    <details>
+      <summary>Open a section on the host page</summary>
+      <p>This text belongs to the host page.</p>
+    </details>
+    <div id="demo-press"></div>
+    <p id="receipt" role="status">Waiting for the first print.</p>
+  </main>
+  <script>
+    document.addEventListener('new-year-fortune:printed', event => {
+      document.getElementById('receipt').textContent = 'The host received “' + event.detail.title + '”.'
+    })
+  </script>
+  <script defer src="./new-year-fortune.js" data-target="#demo-press"></script>
+</body>
+</html>
